@@ -20,18 +20,34 @@
 
     .container {
         width: 90%;
-        max-width: 400px;
+        max-width: 420px;
     }
 
     h1 {
         color: white;
-        margin-bottom: 40px;
+        margin-bottom: 15px;
+        font-size: 26px;
+    }
+
+    .proposal-line {
+        color: white;
+        font-size: 16px;
+        margin: 15px 0 20px 0;
+        line-height: 1.5;
+    }
+
+    .gif {
+        width: 120px;
+        margin: 10px auto;
+        border-radius: 15px;
+        display: block;
     }
 
     .buttons {
         display: flex;
         justify-content: center;
         gap: 15px;
+        margin-top: 20px;
     }
 
     button {
@@ -62,7 +78,14 @@
 <body>
 
 <div class="container">
-    <h1 id="question">Will you be my Valentine? ❤️</h1>
+    <h1 id="question">Heyyy love, will you be my valentine? ❤️</h1>
+
+    <div class="proposal-line">
+        “If you were a flower, you’d be the rarest one in the garden… and if love was a meal, you’d be my favorite dish forever. Will you let me keep you close and be mine?”
+    </div>
+
+    <img class="gif" src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" alt="Cute love gif">
+    <img class="gif" src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif" alt="Cute heart gif">
 
     <div class="buttons">
         <button id="yesBtn">Yes 💖</button>
@@ -98,7 +121,6 @@
 
         noClickCount++;
 
-        // GUARANTEED growth
         yesWidth += 40;
         yesHeight += 15;
 
@@ -109,10 +131,14 @@
 
     yesBtn.addEventListener("click", function() {
         document.body.innerHTML = `
-            <div style="display:flex;justify-content:center;align-items:center;height:100vh;background:linear-gradient(135deg,#ff758c,#ff7eb3);text-align:center;">
-                <h1 style="color:white;font-size:40px;">
+            <div style="display:flex;justify-content:center;align-items:center;flex-direction:column;height:100vh;background:linear-gradient(135deg,#ff758c,#ff7eb3);text-align:center;padding:20px;">
+                <h1 style="color:white;font-size:38px;margin-bottom:15px;">
                     Knew you would say yes ❤️😍
                 </h1>
+                <p style="color:white;font-size:18px;margin-bottom:20px;">
+                    Since September 2024… and I still fall for you every single day.
+                </p>
+                <img src="https://media.giphy.com/media/l0HlBO7eyXzSZkJri/giphy.gif" width="220" style="border-radius:20px;">
             </div>
         `;
     });
