@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine?</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        font-family: Arial, sans-serif;
+        text-align: center;
+    }
+
+    .container {
+        width: 90%;
+        max-width: 400px;
+    }
+
+    h1 {
+        color: white;
+        margin-bottom: 40px;
+    }
+
+    .buttons {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    button {
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    #yesBtn {
+        background-color: #ff2e63;
+        color: white;
+        width: 120px;
+        height: 50px;
+        font-size: 18px;
+    }
+
+    #noBtn {
+        background-color: #333;
+        color: white;
+        width: 100px;
+        height: 50px;
+        font-size: 18px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1 id="question">Will you be my Valentine? ❤️</h1>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes 💖</button>
+        <button id="noBtn">No 😢</button>
+    </div>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const question = document.getElementById("question");
+
+    let noClickCount = 0;
+    let yesWidth = 120;
+    let yesHeight = 50;
+
+    const questions = [
+        "Are you sure? 🥺",
+        "Really sure? 😢",
+        "Think again! 💕",
+        "I'll be very sad... 😭",
+        "Last chance! 💘",
+        "Okay fine... but please? 🥹"
+    ];
+
+    noBtn.addEventListener("click", function() {
+
+        if (noClickCount < questions.length) {
+            question.textContent = questions[noClickCount];
+        } else {
+            question.textContent = "You can't escape love 😘";
+        }
+
+        noClickCount++;
+
+        // GUARANTEED growth
+        yesWidth += 40;
+        yesHeight += 15;
+
+        yesBtn.style.width = yesWidth + "px";
+        yesBtn.style.height = yesHeight + "px";
+        yesBtn.style.fontSize = (yesHeight / 2.5) + "px";
+    });
+
+    yesBtn.addEventListener("click", function() {
+        document.body.innerHTML = `
+            <div style="display:flex;justify-content:center;align-items:center;height:100vh;background:linear-gradient(135deg,#ff758c,#ff7eb3);text-align:center;">
+                <h1 style="color:white;font-size:40px;">
+                    Knew you would say yes ❤️😍
+                </h1>
+            </div>
+        `;
+    });
+</script>
+
+</body>
+</html>
